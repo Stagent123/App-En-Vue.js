@@ -26,9 +26,9 @@ onMounted(() => {
 <template>
   <div class="p-6">
     <h2 class="text-xl font-bold mb-4">Historial de Webhooks de G itHub</h2>
-    <div v-if="loading">Cargando eventos...</div>
+    <div v-if="events">Cargando eventos...</div>
     <ul v-else class="space-y-3">
-      <div v-if="events">
+      <div v-if="Array.isArray(events) && events.length > 0">
         <li v-for="event in events" :key="event.id" class="border p-4 rounded shadow-sm">
         <span>{{ (event.type ?? '').toUpperCase() }}</span>
         Repositorio: <strong>{{ event.repository }}</strong> 
@@ -37,5 +37,8 @@ onMounted(() => {
       </li>
       </div>
     </ul>
+    <div>
+      <button type="button" @click="fetchGitHubEvents" class="btn btn-primary"> Recargar</button>
+    </div>
   </div>
 </template>
