@@ -1,5 +1,5 @@
 <template>
-  <div v-if="UsuarioStore.cargando">
+  <div v-if="!UsuarioStore.cargando">
     <BarraSuperior> </BarraSuperior>
     <div>
       <GithhubStatus></GithhubStatus>

@@ -9,6 +9,7 @@ const loading = ref(true)
 const fetchGitHubEvents = async () => {
   try {
     const response = await api.get('/Github')
+    console.log(response)
     events.value = response.data
   } catch (error) {
     console.error("Error al cargar eventos de GitHub:", error)
@@ -27,12 +28,14 @@ onMounted(() => {
     <h2 class="text-xl font-bold mb-4">Historial de Webhooks de G itHub</h2>
     <div v-if="loading">Cargando eventos...</div>
     <ul v-else class="space-y-3">
-      <li v-for="event in events" :key="event.id" class="border p-4 rounded shadow-sm">
-        <span>{{ (evento.type ?? '').toUpperCase() }}</span>
+      <div v-if="events">
+        <li v-for="event in events" :key="event.id" class="border p-4 rounded shadow-sm">
+        <span>{{ (event.type ?? '').toUpperCase() }}</span>
         Repositorio: <strong>{{ event.repository }}</strong> 
         por <span class="italic">{{ event.sender }}</span> 
         <span class="text-gray-500 text-sm float-right">{{ new Date(event.created_at).toLocaleString() }}</span>
       </li>
+      </div>
     </ul>
   </div>
 </template>
