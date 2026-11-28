@@ -6,7 +6,7 @@
     </div>
   </div>
   <div id="app" class="container mt-4">
-    <div v-if="!UsuarioStore.autenticado ">
+    <div v-if="UsuarioStore.autenticado ">
         <div v-if="UsuarioStore.mostrarlogin ">
           
           <IniciarSesion></IniciarSesion>

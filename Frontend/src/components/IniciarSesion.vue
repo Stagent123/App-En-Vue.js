@@ -82,8 +82,6 @@
         UsuarioStore.fetchUser();
     }
     function cams(){
-
-        
         UsuarioStore.cambiar();
         router.push('/Registrar/Usuarios');
     }

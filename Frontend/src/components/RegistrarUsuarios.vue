@@ -149,9 +149,6 @@ import {useUsuarioStore} from "@/Api/Store";
             }
         }
     }
-    
-
-
 </script>
 
 <style>
