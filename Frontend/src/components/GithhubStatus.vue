@@ -36,7 +36,7 @@ onMounted(() => {
       </li>
       </div>
       <div v-else>
-        <p> No hay Eventos Prueba 6</p>
+        <p> No hay Eventos Prueba 7</p>
       </div>
     </ul>
 
