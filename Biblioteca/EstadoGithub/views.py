@@ -11,7 +11,7 @@ from rest_framework.permissions import IsAuthenticated
 from rest_framework import viewsets
 from .utils import VerificarFirma
 
-class GitHubEventViewSet(viewsets.ReadOnlyModelViewSet):
+class GitHubEventViewSet(viewsets.ModelViewSet):
     queryset = GithubStatus.objects.all().order_by('-Creado')
     serializer_class = GitHubEventSerializer
     permission_classes = [IsAuthenticated]  # O AllowAny si es un panel público
