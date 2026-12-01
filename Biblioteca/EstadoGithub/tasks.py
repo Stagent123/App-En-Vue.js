@@ -3,14 +3,16 @@ from .models import GithubStatus
 
 @shared_task
 def process_github_event(event_type, payload):
-    # Extraer metadatos comunes de forma segura
-    repo_name = payload.get("repository", {}).get("full_name", "desconocido")
-    sender_name = payload.get("sender", {}).get("login", "sistema")
-    
-    # Guardar en base de datos
+    data = payload if isinstance(payload, dict) else {}
+    repo = data.get("repository")
+    sender = data.get("sender")
+
+    repo_name = repo.get("full_name") if isinstance(repo, dict) else "desconocido"
+    sender_name = sender.get("login") if isinstance(sender, dict) else "sistema"
+
     GithubStatus.objects.create(
-        event_type=event_type,
-        repository=repo_name,
-        sender=sender_name,
-        payload=payload
+        Tipos_de_Eventos=event_type or "event",
+        Repositorio=repo_name or "desconocido",
+        Autor=sender_name or "desconocido",
+        Payload=data,
     )
