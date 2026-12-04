@@ -30,6 +30,7 @@ Contraseña: 34121
 - Id Del Libro
 - Inventario
 - Valor
+- Cantidad
 - Disponible a la Venta
 - Disponible a el Prestamo
 

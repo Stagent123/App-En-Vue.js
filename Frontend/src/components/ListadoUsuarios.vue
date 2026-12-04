@@ -12,7 +12,7 @@
             </thead>
             <tbody>
                 <tr v-for="Usuarios in Datos_Recibidos" :key="Usuarios.id">
-                    <td> {{ Usuarios.id }}   </td>
+                    <td> {{ Usuarios.id }}    </td>
                     <td> {{ Usuarios.nombre  }} </td>
                     <td> {{ Usuarios.email  }} </td>
                     <td> {{ Usuarios.telefono  }} </td>

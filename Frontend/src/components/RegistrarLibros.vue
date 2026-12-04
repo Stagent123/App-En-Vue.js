@@ -107,7 +107,7 @@
                     }
                     console.log("Datos Enviados", respoonse)
                 } catch(error){
-                    console.log("Error");
+                    console.log("Error",error);
                 }
             },
             Reset(){

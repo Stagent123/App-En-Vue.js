@@ -22,8 +22,6 @@ class Inventario(models.Model):
     Disponible_Venta = models.BooleanField()
     Disponible_Compra= models.BooleanField()
 
-
-
 class Prestamo(models.Model):
     Id = models.IntegerField(primary_key=True)
     ID_Libro = models.ForeignKey(Libros, on_delete=models.CASCADE)
