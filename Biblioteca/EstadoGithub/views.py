@@ -34,4 +34,7 @@ class GitHubEventViewSet(viewsets.ModelViewSet):
         serializer.is_valid(raise_exception=True)
         self.perform_create(serializer)
         return Response(serializer.data, status=status.HTTP_201_CREATED)
+
+    def filter_queryset(self, queryset):
+        return super().filter_queryset(queryset)
     

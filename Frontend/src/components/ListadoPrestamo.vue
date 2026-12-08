@@ -61,7 +61,7 @@ export default {
     methods: {
         async BuscarDatos(){
             try{
-                const response = api.get()
+                const response = api.get(`/Biblioteca/Prestamos/`)
                 if (response.data.length >= 1){
                     this.datos = response.data
                     console.log('Datos de Prestamos conseguidos')
@@ -69,6 +69,25 @@ export default {
             }catch(error){
                 console.log('Error',error)
             }
+        },
+        async BorrarPrestamo(id,Usuario){
+            try {
+                const user = api.get(`/Usuarios/Usuario/${Usuario}`)
+                console.log('Usuario encontrado', user)
+            } catch (error) {
+                console.log ('No existe este usuario')
+                return
+            }
+            const respuesta =  confirm(`Usted quiere borrar el Prestamo "${id})"? Del Usuario`,user.data.nombre)
+            if( respuesta === true ){
+                try {
+                    api.delete(`/Biblioteca/Prestamos/${id}`)
+                    console.log ('Prestamo Borrado')
+                    this.BuscarDatos()
+                }catch (error) {
+                    console.log('Ocurrio un error', error)
+                }
+            } 
         }
     }    
 }
