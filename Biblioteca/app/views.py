@@ -1,14 +1,16 @@
-from app.models import Inventario,Libros,Prestamo,Genero,Libro_Genero
+from app.models import Inventario,Libros,Prestamos,Generos,Libro_Genero
 from app.serializers import InventarioSerializer,LibrosSerializer,PrestamoSerializer,GeneroSerializer,ListaGeneroSerializer
 from django.shortcuts import render
 from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework import viewsets
 from Usuarios.permissions import InventarioPermission, permissions
-from .filter import LibroFilter
+from .filter import LibroFilter,PrestamosFilter,InventarioFilter
 
 class InventarioViewSet (viewsets.ModelViewSet):
     queryset = Inventario.objects.all()
     serializer_class = InventarioSerializer
+    filter_backends = [DjangoFilterBackend]
+    filterset_class = InventarioFilter
     permission_classes = [permissions.IsAuthenticated, InventarioPermission]
 
 class LibrosViewSet (viewsets.ModelViewSet):
@@ -20,12 +22,14 @@ class LibrosViewSet (viewsets.ModelViewSet):
     permission_classes = [permissions.IsAuthenticated, InventarioPermission]
 
 class PrestamoViewSet (viewsets.ModelViewSet):
-    queryset= Prestamo.objects.all()
+    queryset= Prestamos.objects.all()
     serializer_class = PrestamoSerializer
+    filter_backends = [DjangoFilterBackend]
+    filterset_class = PrestamosFilter
     permission_classes = [permissions.IsAuthenticated, InventarioPermission]
 
 class GeneroViewSet(viewsets.ModelViewSet):
-    queryset = Genero.objects.all()
+    queryset = Generos.objects.all()
     serializer_class = GeneroSerializer
     permission_classes = [permissions.IsAuthenticated, InventarioPermission]
 

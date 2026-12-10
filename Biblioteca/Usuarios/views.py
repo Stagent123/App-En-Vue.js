@@ -1,4 +1,6 @@
 from django.shortcuts import render
+from django_filters.rest_framework import DjangoFilterBackend
+from .filter import UsuarioFilter
 from rest_framework import viewsets
 from Usuarios.models import Usuario
 from Usuarios.serializers import UsuarioSerializer
@@ -14,6 +16,8 @@ from django.views.decorators.csrf import csrf_exempt
 class UsuarioViewSet(viewsets.ModelViewSet):
     queryset= Usuario.objects.all()
     serializer_class = UsuarioSerializer
+    filter_backends = [DjangoFilterBackend]
+    filterset_class = UsuarioFilter
     permission_classes = [permissions.IsAuthenticated, isGerente]
 
 @method_decorator(csrf_exempt, name='dispatch')
