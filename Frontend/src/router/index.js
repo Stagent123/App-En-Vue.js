@@ -4,6 +4,10 @@ import HelloWorld from "../components/HelloWorld.vue";
 import GithhubStatus from "@/components/GithhubStatus.vue";
 import ListadoLibros from "@/components/ListadoLibros.vue";
 import ListadoGenero from "@/components/ListadoGenero.vue";
+import ListadoInventario from "@/components/ListadoInventario.vue";
+import ListadoPrestamo from "@/components/ListadoPrestamo.vue";
+import RegistrarPrestamo from "@/components/RegistrarPrestamo.vue";
+import RegistarInventario from '@/components/RegistrarInventario.vue'
 import RegistrarGenero from "@/components/RegistrarGenero.vue";
 import RegistrarLibros from "@/components/RegistrarLibros.vue";
 import RegistrarUsuarios from "@/components/RegistrarUsuarios.vue";
@@ -33,6 +37,16 @@ const routes = [
         path: '/Github/Status',
         name: 'Githubstatus',
         component: GithhubStatus
+    },
+    {
+        path: '/Listado/Prestamo',
+        name: 'ListadoPrestamo',
+        component: ListadoPrestamo
+    },
+    {
+        path: '/Listado/Inventario',
+        name: 'ListadoInventario',
+        component: ListadoInventario
     },
     /// Registrar y Modificar Genero
     { /// Router link con props Generado para Modificar Generos usando el mismo componente registrar
@@ -75,6 +89,40 @@ const routes = [
         path: '/Modificar/Usuarios/:id',
         name: 'ModificarUsuarios',
         component: RegistrarUsuarios,
+        props: route => ({
+            modo: 'editar',
+            id: route.params.id
+        })
+    },
+    {
+        path: '/Registrar/Inventario',
+        name: 'RegistrarInventario',
+        component: RegistarInventario,
+        props: {
+            modo: 'crear'
+        }
+    },
+    {
+        path: '/Modificar/Inventario/:id',
+        name: 'ModificarInventario',
+        component: RegistarInventario,
+        props: route => ({
+            modo: 'editar',
+            id: route.params.id
+        })
+    },
+    {
+        path: '/Registrar/Prestamos',
+        name: 'RegistrarPrestamos',
+        component: RegistrarPrestamo,
+        props: {
+            modo: 'crear' 
+        }
+    },
+    {
+        path: '/Modificar/Prestamo/:id',
+        name: 'ModficarpPrestamo',
+        comoponent: RegistrarPrestamo,
         props: route => ({
             modo: 'editar',
             id: route.params.id

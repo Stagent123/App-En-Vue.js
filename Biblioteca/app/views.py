@@ -35,5 +35,5 @@ class GeneroViewSet(viewsets.ModelViewSet):
 
 class LibroGeneroViewSet(viewsets.ModelViewSet):
     queryset = Libro_Genero.objects.all()
-    serializer_class = Libro_Genero
+    serializer_class = ListaGeneroSerializer
     permission_classes = [permissions.IsAuthenticated, InventarioPermission]
