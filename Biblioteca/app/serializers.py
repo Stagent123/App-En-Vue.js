@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from app.models import Libros, Inventario,Prestamo,Genero,Libro_Genero
+from app.models import Libros, Inventario,Prestamos,Generos,Libro_Genero
 
 class LibrosSerializer(serializers.ModelSerializer):
     class Meta:
@@ -13,12 +13,12 @@ class InventarioSerializer(serializers.ModelSerializer):
 
 class PrestamoSerializer(serializers.ModelSerializer):
     class Meta:
-        model = Prestamo
+        model = Prestamos
         fields = '__all__'
 
 class GeneroSerializer(serializers.ModelSerializer):
     class Meta:
-        model= Genero
+        model= Generos
         fields = '__all__'
 
 class ListaGeneroSerializer(serializers.ModelSerializer):
