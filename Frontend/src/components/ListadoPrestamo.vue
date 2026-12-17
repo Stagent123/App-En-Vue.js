@@ -4,11 +4,8 @@
 
 <template>
     <div>
-        <h1>
-
-        </h1>
     </div>
-    <table v-if="datos.length>=1">
+    <table v-if="Prestamos.length>=1">
         <thead> 
             <th>
                 <td> Id Libro </td>
@@ -27,7 +24,7 @@
             
         </thead>
         <tbody>
-            <tr v-for="Prestamo in Prestamos">
+            <tr v-for="Prestamo in Prestamos" :key="Prestamo.id">
                 <td> {{ Prestamo.idlibro }}</td>
                 <td> {{ Prestamo.IdPrestamo }}</td>
                 <td> {{ Prestamo.idUsuario }}</td>
@@ -52,18 +49,22 @@ export default {
     name: 'ListadoPrestamo',
     data(){
         return {
-            Prestamos: []
+            Prestamos: [],
+            Usuario: []
         }
     },
     mounted(){
         this.BuscarDatos()
     },
+    computed(){
+
+    },
     methods: {
         async BuscarDatos(){
             try{
-                const response = api.get(`/Biblioteca/Prestamos/`)
+                const response = await api.get(`/Biblioteca/Prestamos/`)
                 if (response.data.length >= 1){
-                    this.datos = response.data
+                    this.Prestamos = response.data
                     console.log('Datos de Prestamos conseguidos')
                 }
             }catch(error){
@@ -72,13 +73,13 @@ export default {
         },
         async BorrarPrestamo(id,Usuario){
             try {
-                const user = api.get(`/Usuarios/Usuario/${Usuario}`)
-                console.log('Usuario encontrado', user)
+                this.Usuario= await api.get(`/Usuarios/Usuario/${Usuario}`)
+                console.log('Usuario encontrado', this.Usuario)
             } catch (error) {
                 console.log ('No existe este usuario')
                 return
             }
-            const respuesta =  confirm(`Usted quiere borrar el Prestamo "${id})"? Del Usuario`,user.data.nombre)
+            const respuesta =  confirm(`Usted quiere borrar el Prestamo "${id})"? Del Usuario`,this.Usuario.nombre)
             if( respuesta === true ){
                 try {
                     api.delete(`/Biblioteca/Prestamos/${id}`)

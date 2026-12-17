@@ -10,39 +10,58 @@
                         <input type="text" v-model="form.Titulo" id="TituloFlotante" >
                         <label for="TituloFlotante" > Ingrese el Titulo del Libro </label>
                     </td>
+                </tr>
+                <tr>
                     <td>
                         <input type="text" v-model="form.Editorial" id="EditorialFlotante">
                         <label for="EditorialFlotante" >Ingrese la editorial del Libro </label>
                     </td>
+                </tr>
+                <tr>
                     <td>
                         <input type="Version" v-model="form.Version" id="VersionFlotante">
                         <label for="VersionFlotante" >Ingrese la Version del Libro </label>
                     </td>
+                </tr>
+                <tr>
                     <td>
                         <input type="text" v-model="form.Autor" id="AutorFlotante">
                         <label for="AutorFlotante" >Ingrese el nombre Autor del Libro </label>
                     </td>
+                </tr>
+                <tr>
                     <td>
                         <input type="number" v-model="form.Paginas" id="PaginaFlotante">
                         <label for="PaginaFlotante" >Ingrese la cantidad de Paginas </label>
                     </td>
-                    <td>
-                        <input type="number" v-model="form.Paginas" id="PaginaFlotante">
-                        <label for="PaginaFlotante" >Ingrese la cantidad de Paginas </label>
-                    </td>
+                </tr>
+                <tr>
                     <td>
                         <input type="image" v-model="form.Portada" id="PortadaFlotante">
                         <label for="PortadaFlotante">Agregue una imagen para usarla como Portada </label> 
                     </td>
+                </tr>
+                <tr>
                     <td>
                         <input type="text" v-model="form.Sinopsis" id="SinopsisFlotante">
                         <label for="SinopsisFlotante"> Agregue la sinopsis del libro</label>
                     </td>
-                    ///Generos
                 </tr>
+                        ///Generos
+                <tr>
+                    <select>
+                        <option disabled>
+                            Elija El genero/ los generos
+                        </option>
+                        <option v-for="Genero in generos" :key="Genero.id" value='Genero.titulo' >
+                            {{ Genero.titulo }}
+                        </option>
+                    </select>
+                </tr>
+
                 <tr>
                     <td>
-                        <button type="button" form="Libros" @click="enviardatos()" class="btn btn-primary"></button>
+                        <button type="button" form="Libros" @click="enviardatos()" class="btn btn-primary"> Enviar </button>
                     </td>
                     <td>
                         <button type="button" form="Libros" @click="Reset()" class="btn btn-secondary"> Borrar </button>
@@ -77,7 +96,8 @@
                     Portada: '' ,
                     Sinopsis: '',
                     Generos: []
-                }
+                },
+                generos: []
             }
         },
         computed:{
@@ -132,6 +152,20 @@
                     }
                 } catch(error){
                     console.log('Error',error)
+                }
+            },
+            async obtenerGeneros(){
+                try {
+                    const response = await api.get('/Biblioteca/Generos')
+                    if (response.data.length >= 1){
+                        console.log('Se han encontrado datos')
+                        this.genero = response.data
+                    }
+                    else {
+                        console.log('No hay Generos')
+                    }
+                } catch(error){
+                    console.log('Error encontrado...',error)
                 }
             }
         }

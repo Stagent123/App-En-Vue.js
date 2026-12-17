@@ -1,9 +1,9 @@
 <template>
-  <div v-if="!UsuarioStore.cargando">
+  <div class="Recuadro" v-if="!UsuarioStore.cargando">
     <BarraSuperior> </BarraSuperior>
-    <div>
+  </div>
+  <div>
       <GithhubStatus></GithhubStatus>
-    </div>
   </div>
   <div id="app" class="container mt-4">
     <div v-if="UsuarioStore.autenticado ">
@@ -31,3 +31,18 @@ onMounted(() =>{
 })
 
 </script>
+
+<style>
+  .Recuadro{
+    width: 100%;
+    min-height: 60px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+
+    background-color: moccasin;
+    box-sizing: border-box;
+  }
+
+</style>

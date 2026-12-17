@@ -1,6 +1,6 @@
 <template>
     <div>
-        <h1> {{ this.tituloVista() }}</h1>
+        <h1> {{ tituloVista }}</h1>
     </div>
     <div>
         <table v-if="Datos_Recibidos.length >= 1">

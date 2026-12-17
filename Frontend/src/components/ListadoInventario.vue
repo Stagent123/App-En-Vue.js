@@ -1,5 +1,5 @@
 <template>
-    <div v-if="datos.length >=1" >
+    <div v-if="form.length >=1" >
         <table>
             <thead>
                 <th>
@@ -30,7 +30,7 @@
                 </th>
             </thead>
             <tbody>
-                <tr v-for="inventario in form">
+                <tr v-for="inventario in form" :key="inventario.id">
                     <td>
                         {{ inventario.id }}
                     </td>
@@ -53,7 +53,7 @@
                         <router-link :to="{ name:'ModificarPrestamo', params: {id: inventario.id}}" > Modificar Inventario</router-link>
                     </td>
                     <td>
-                        <button @click="BorrarInventario(inventario.id,inventario.libro)" > </button>
+                        <button @click="BorrarInventario(inventario.idivnetario,inventario.id)" > </button>
                     </td>
                 </tr>
             </tbody>
@@ -72,7 +72,8 @@
     export default {
         data() {
             return {
-                form: []
+                form: [],
+                Libro: []
             }
         },
         async mounted(){
@@ -82,20 +83,21 @@
             async obtenerdatos(){
                 try {
                     const response = await api.get('/Biblioteca/Inventario')
-                    console.log('datos obtenidos correctamente') 
+                    this.form = response.data
+                    console.log('datos obtenidos correctamente',response) 
                 } catch (error){
                     console.log('error',error)
                 }
             },
             async BorrarInventario(id,libro){
                 try {
-                    const Libro = api.get(`/Biblioteca/Libros/${libro}`)
-                    console.log('Libro encontrado',Libro)
+                    this.Libro = api.get(`/Biblioteca/Libros/${libro}`)
+                    console.log('Libro encontrado',this.Libro)
                 } catch(error) {
                     console.log ('No existe este Libro, Abortando')
                     return
                 }
-                const respuesta = confirm(`Usted quiere borrar el inventario "${id}"? del Libro: `, Libro.data.titulo)
+                const respuesta = confirm(`Usted quiere borrar el inventario "${id}"? del Libro: `, this.Libro.titulo)
                 if ( respuesta === true){
                     try{
                         api.delete(`/Biblioteca/Prestamos/${id}`)

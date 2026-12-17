@@ -14,7 +14,8 @@ export const useUsuarioStore = defineStore('Users',{
             },
             autenticado: true,
             cargando: false,
-            mostrarlogin: true
+            mostrarlogin: true,
+            Carrito:false
         }
     },
     getters: {
@@ -24,6 +25,9 @@ export const useUsuarioStore = defineStore('Users',{
     actions: {
       cambiar(){
         this.mostrarlogin = !this.mostrarlogin
+        },
+        CrearCarrito(){
+          this.Carrito = !this.Carrito
         },
       async fetchUser() {
         this.cargando = true

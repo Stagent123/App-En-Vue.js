@@ -20,12 +20,29 @@
                     <tbody>
                         <tr>
                             <td>
-
+                                <label for='Libros'> Elija un Libro:  </label>
+                                <select id='Libros' name='Libros' v-model='form.Libro' > 
+                                    <option disabled value="">  </option>
+                                    <option v-for="Libro in Libros" :key="Libro.id" :value="Libro"> {{ Libro.titulo}} </option>
+                                </select>
                             </td>
                         </tr>
                         <tr>
                             <td>
-                                <input type="text" v-model="form">
+                                <label for='cantidad'> ingrese la cantidad </label>
+                                <input id='cantidad' type="text" v-model="form.cantidad">
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <label for='DisponibleP'>Disponible para Prestamo? </label>
+                                <input id='DisponibleP' type='checkbox' v-model='form.DisponiblePrestamo' > 
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <label for='DisponibleV'>DisponibleCompra </label>
+                                <input id='DisponibleV' type='checkbox' v-model=form.DisponibleCompra>
                             </td>
                         </tr>
                     </tbody>
@@ -36,7 +53,6 @@
 </template>
 
 <script>
-import useUsuarioStore from "@/Api/Store";
 import { api } from "@/servicios/api"
 
     export default {
@@ -57,6 +73,9 @@ import { api } from "@/servicios/api"
                     cantidad: null,
                     DisponiblePrestamo: false,
                     DisponibleCompra: false
+                },
+                Libros: {
+
                 }
             }
         },
@@ -96,7 +115,7 @@ import { api } from "@/servicios/api"
             },
             async obtenerDatos(){
                 try{
-                    const response = await.get(`/Biblioteca/Inventario/${this.id}`)
+                    const response = await api.get(`/Biblioteca/Inventario/${this.id}`)
                     if (response.data.length>= 1){
                         this.form = response.data;
                         console.log('Datos obtenidos correctamente')
@@ -113,9 +132,10 @@ import { api } from "@/servicios/api"
                     const response = await api.get('/Biblioteca/Libros')
                     if(response.data.length >= 1){
                         console.log('Se han obtenidos libros')
+                        this.Libros = response.data
                     }
                     else {
-                        console.log('No se han obtenido Libros Creea alguno....')
+                        console.log('No se han obtenido Libros Cree alguno....')
                     }
                     
                 } catch(error){
